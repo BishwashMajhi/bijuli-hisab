@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bijuli-hisab.vercel.app/sitemap.xml

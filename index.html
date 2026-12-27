@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bijuli Hisab — NEA Electricity Bill Calculator Nepal</title>
+<meta name="theme-color" content="#E65100"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+<meta name="description" content="Bijuli Hisab estimates your NEA Nepal electricity bill from units used: slab-wise breakdown, service charge and the new VAT rule (free up to 150 units, 1% above). Free offline app, save monthly readings.">
+<meta name="keywords" content="Bijuli Hisab, NEA bill calculator, electricity bill Nepal, bijuli bill, बिजुली हिसाब">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://bijuli-hisab.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bijuli Hisab">
+<meta property="og:title" content="Bijuli Hisab — NEA Electricity Bill Calculator Nepal">
+<meta property="og:description" content="Bijuli Hisab estimates your NEA Nepal electricity bill from units used: slab-wise breakdown, service charge and the new VAT rule (free up to 150 units, 1% above). Free offline app, save monthly readings."><meta property="og:url" content="https://bijuli-hisab.vercel.app/">
+<meta property="og:image" content="https://bijuli-hisab.vercel.app/icon-512.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bijuli Hisab — NEA Electricity Bill Calculator Nepal">
+<meta name="twitter:description" content="Bijuli Hisab estimates your NEA Nepal electricity bill from units used: slab-wise breakdown, service charge and the new VAT rule (free up to 150 units, 1% above). Free offline app, save monthly readings."><meta name="twitter:image" content="https://bijuli-hisab.vercel.app/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bijuli Hisab","url":"https://bijuli-hisab.vercel.app/","description":"Bijuli Hisab estimates your NEA Nepal electricity bill from units used: slab-wise breakdown, service charge and the new VAT rule (free up to 150 units, 1% above). Free offline app, save monthly readings.","applicationCategory":"FinanceApplication","operatingSystem":"Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"NPR"},"inLanguage":["en","ne"]}</script>
+</head><body>
+<header><div class="logo">⚡</div><div><h1>Bijuli Hisab <span>बिजुली हिसाब</span></h1>
+<p>NEA electricity bill estimator · offline · free</p></div></header>
+<main>
+<section class="card">
+<label>Units used this month</label>
+<input id="units" type="number" inputmode="decimal" min="0" value="100">
+<input id="unitsRange" type="range" min="0" max="400" value="100" aria-label="Units slider">
+<div class="grid2">
+<div><label>Last month reading</label><input id="prev" type="number" inputmode="decimal" placeholder="e.g. 1240"></div>
+<div><label>This month reading</label><input id="curr" type="number" inputmode="decimal" placeholder="e.g. 1340"></div></div>
+<p class="note">Know only the meter readings? Fill both — units are calculated for you.</p>
+<label>Meter size</label>
+<div class="seg" id="meterSeg">
+<button data-m="5" class="on">5A<br><small>most homes</small></button>
+<button data-m="15">15A</button><button data-m="30">30A</button><button data-m="60">60A</button></div>
+<label>VAT mode (above 150 units)</label>
+<div class="seg" id="vatSeg">
+<button data-v="whole" class="on">1% whole bill<br><small>default</small></button>
+<button data-v="above150">1% above 150<br><small>alternative</small></button>
+<button data-v="off">VAT off</button></div>
+<p class="note">New rule from 16 Dec 2026 (Poush 1, 2083): household use up to 150 units = no VAT; above 150 = 1% VAT. If NEA applies it differently on your bill, switch the mode above.</p>
+</section>
+<section class="card result">
+<div class="emi"><span>Estimated bill</span><strong id="total">—</strong><span id="totalSub"></span></div>
+<div class="grid3">
+<div><span>Energy</span><b id="energy">—</b></div>
+<div><span>Service charge</span><b id="service">—</b></div>
+<div><span>VAT</span><b id="vat">—</b></div></div>
+<p id="hint" class="compare"></p>
+</section>
+<section class="card"><h2>🧾 Slab-wise breakdown</h2>
+<div class="tblwrap"><table><thead><tr><th>Slab</th><th>Units</th><th>Rate</th><th>Amount</th></tr></thead>
+<tbody id="tbody"></tbody></table></div>
+<p class="note">Domestic single-phase tariff (ERC schedule). 5A: first 20 units energy free if total stays ≤20, else Rs 3/unit for that block.</p>
+</section>
+<section class="card"><h2>💾 Save this month</h2>
+<div class="grid2"><div><label>Month</label><input id="month" type="month"></div>
+<div><label>Note (optional)</label><input id="note" type="text" placeholder="e.g. guests stayed" maxlength="40"></div></div>
+<button id="saveBtn" class="primary wide">Save month</button>
+<div id="chart" class="chart"></div><p id="trend" class="compare"></p>
+<ul id="histList"></ul>
+<button id="shareBtn" class="primary wide">📋 Copy summary for WhatsApp</button>
+<div class="row" style="margin-top:10px"><button id="exportBtn" class="ghost">⬇ Backup (JSON)</button>
+<label class="ghost filebtn">⬆ Import backup<input id="importFile" type="file" accept=".json,application/json" hidden></label></div>
+<p id="toast" class="toast"></p>
+</section>
+<footer>Bijuli Hisab v1.0 · APP HUB Nepal · Works offline · Your data stays on your phone<br>
+Estimate only — your official NEA bill is final. Tariff/VAT can change by government decision.</footer>
+</main><script type="module" src="app.js"></script></body></html>
